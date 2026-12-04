@@ -7,8 +7,15 @@
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.PrimaryController">
    <children>
-      <Label text="Primary View" />
-      <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
+      <Label text="Métodos Cuantitativos"
+           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    
+    <Label text="Resolución de problemas de flujo máximo"
+           style="-fx-font-size: 16px;"/>
+
+    <Button text="Nuevo problema"
+            onAction="#switchToProblem"
+            style="-fx-font-size: 15px; -fx-padding: 12 28;"/>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
