@@ -5,7 +5,56 @@
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.ProblemController">
+<!--<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.ProblemController">
     
-</AnchorPane>
+</AnchorPane>-->
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"  fx:controller="com.luisagt.flujomaximo.ProblemController">
+   <children>
+       <VBox alignment="CENTER"  style="-fx-background-color:#CBE2FE">
+           <Label text="Flujo Maximo" 
+           style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+           
+           <Label text="Configuracion de nodos"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+           <Label text="Define los nodos que conformaran tu red"
+                    style="-fx-font-size: 16px; -fx-padding: 12 28;"/>
+       </VBox>
+       
+       <VBox alignment="CENTER_LEFT" style="-fx-background-color:#CBE2FE" >
+           <HBox >
+               <Label text ="Numero de nodos: "></Label> 
+               <TextField  fx:id="txtCantidadNodos"></TextField>
+           </HBox>
+           <Button 
+               fx:id="btnGenerarNodos" 
+               onAction="#generarNodos" 
+               text="Generar" />
+       </VBox>   
+       
+       <VBox >
+           <Label fx:id="lblMensaje" />
+           <ScrollPane fitToWidth="true" >
+               <content>
+                   <VBox fx:id="contenedorNodos">
+                   
+                   </VBox>
+               </content>
+               
+           </ScrollPane>
+               
+       </VBox>
+       
+       <HBox >
+           <Button text="Volver" onAction="#volver"  />
+           <Button text="Continuar" onAction="#continuar" fx:id="btnContinuar" disable="true"  />
+       </HBox>
+       
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

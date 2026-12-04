@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" id="AnchorPane" prefHeight="900.0" prefWidth="650.0" fx:controller="com.luisagt.flujomaximo.EdgesController">
+    <VBox spacing="12" >
+        <children>
+            <VBox >
+                <Label text="Configuracion de conexiones"  />
+                <Label text="Define las conexiones entre nodos" />
+                <Label fx:id="lblNodosDisponibles"  />
+            </VBox>
+            
+            <HBox >
+                <Label text="Desde: " />
+                <ComboBox fx:id="cmbOrigen"  />
+                <Label text="Hacia: "  />
+                <ComboBox fx:id="cmbDestino" />
+                <Label text="Capacidad: "  />
+                <TextField promptText="Ej. 25" fx:id="txtCapacidad" />
+                <Button text="Agregar" fx:id="btnAgregar" onAction="#agregarArista"  />
+            </HBox>
+            
+            <HBox >
+                <Label text="Conexiones registradas"  />
+                <ListView prefHeight="220" fx:id="listaAristas"   />
+                <Button text="Eliminar" fx:id="btnEliminar" onAction="#eliminarArista"  />
+            </HBox>
+            
+            <HBox >
+                <Label text="Nodo Origen " />
+                <ComboBox fx:id="cmbFuente"  />
+                <Label text="Nodo Destino "  />
+                <ComboBox fx:id="cmbSumidero" />
+                <Label text="Capacidad: "   />
+            </HBox>
+            
+            <HBox >
+                <Label fx:id="lblMensaje" />
+                <Button text="Volver" onAction="#volver" />
+                <Button text="Continuar" fx:id="btnContinuar" onAction="#continuar" />
+            </HBox>
+        </children>
+        <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+        </padding>
+    </VBox>
+</AnchorPane>

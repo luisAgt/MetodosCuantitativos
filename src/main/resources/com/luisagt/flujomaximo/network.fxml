@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<!--<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.NetworkController">
+    
+</AnchorPane>-->
+
+<BorderPane prefHeight="600.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.NetworkController">
+   <top>
+      <VBox spacing="4.0" style="-fx-background-color: #CBE2FE;">
+         <padding>
+            <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+         </padding>
+         <children>
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Configuracion de conexiones" />
+            <Label text="Define las conexiones entre nodos" />
+            <Label fx:id="lblNodosDisponibles" />
+         </children>
+      </VBox>
+   </top>
+
+   <center>
+      <VBox spacing="12.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label text="Desde:" />
+                  <ComboBox fx:id="cmbOrigen" prefWidth="110.0" />
+                  <Label text="Hacia:" />
+                  <ComboBox fx:id="cmbDestino" prefWidth="110.0" />
+                  <Label text="Capacidad:" />
+                  <TextField fx:id="txtCapacidad" prefWidth="100.0" promptText="Ej. 25" />
+                  <Button fx:id="btnAgregar" onAction="#agregarArista" text="Agregar" />
+               </children>
+            </HBox>
+            <VBox fx:id="contenedorAristas" spacing="6.0" />
+         </children>
+      </VBox>
+   </center>
+
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <padding>
+            <Insets bottom="14.0" left="16.0" right="16.0" top="10.0" />
+         </padding>
+         <children>
+            <Button onAction="#volver" text="Volver" />
+            <Button fx:id="btnCalcular" onAction="#calcularFlujo" text="Calcular flujo" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
