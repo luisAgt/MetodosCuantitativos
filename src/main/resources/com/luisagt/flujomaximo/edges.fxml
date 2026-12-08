@@ -1,59 +1,172 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
+<AnchorPane prefHeight="850.0"
+            prefWidth="1100.0"
+            stylesheets="@styles.css"
+            styleClass="edges-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.luisagt.flujomaximo.EdgesController">
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" stylesheets="@styles.css" styleClass="edges-root" id="AnchorPane" prefHeight="900.0" prefWidth="650.0" fx:controller="com.luisagt.flujomaximo.EdgesController">
-    <VBox spacing="12"
-      styleClass="content-panel"
-      AnchorPane.topAnchor="0.0"
-      AnchorPane.bottomAnchor="0.0"
-      AnchorPane.leftAnchor="0.0"
-      AnchorPane.rightAnchor="0.0" >
-        <children>
-            <VBox >
-                <Label text="Configuracion de conexiones"  />
-                <Label text="Define las conexiones entre nodos" />
-                <Label fx:id="lblNodosDisponibles"  />
-            </VBox>
-            
-            <HBox >
-                <Label text="Desde: " />
-                <ComboBox fx:id="cmbOrigen"  />
-                <Label text="Hacia: "  />
-                <ComboBox fx:id="cmbDestino" />
-                <Label text="Capacidad: "  />
-                <TextField promptText="Ej. 25" fx:id="txtCapacidad" />
-                <Button text="Agregar" fx:id="btnAgregar" onAction="#agregarArista"  />
-            </HBox>
-            
-            <HBox >
-                <Label text="Conexiones registradas"  />
-                <ListView prefHeight="220" fx:id="listaAristas" HBox.hgrow="ALWAYS" />
-                <Button text="Eliminar" fx:id="btnEliminar" onAction="#eliminarArista"  />
-            </HBox>
-            
-            <HBox >
-                <Label text="Nodo Origen " />
-                <ComboBox fx:id="cmbFuente"  />
-                <Label text="Nodo Destino "  />
-                <ComboBox fx:id="cmbSumidero" />
-                <Label text="Capacidad: "   />
-            </HBox>
-            
-            <HBox >
-                <Label fx:id="lblMensaje" />
-                <Button text="Volver" onAction="#volver" />
-                <Button text="Continuar" fx:id="btnContinuar" onAction="#continuar" />
-            </HBox>
-        </children>
+    <VBox spacing="22.0"
+          alignment="CENTER"
+          AnchorPane.topAnchor="0.0"
+          AnchorPane.bottomAnchor="0.0"
+          AnchorPane.leftAnchor="0.0"
+          AnchorPane.rightAnchor="0.0">
+
         <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            <Insets top="30.0" right="35.0"
+                    bottom="30.0" left="35.0"/>
         </padding>
+
+        <!-- Encabezado -->
+        <VBox alignment="CENTER"
+              spacing="10.0"
+              styleClass="section-panel">
+
+            <Label text="Configuración de conexiones"
+                   styleClass="screen-title"/>
+
+            <Label text="Define las conexiones dirigidas entre los nodos"
+                   styleClass="description-label"/>
+
+            <Label fx:id="lblNodosDisponibles"
+                   wrapText="true"
+                   styleClass="nodes-summary"/>
+        </VBox>
+
+        <!-- Formulario para agregar conexiones -->
+        <VBox alignment="CENTER"
+              spacing="20.0"
+              styleClass="section-panel">
+
+            <Label text="Agregar conexión"
+                   styleClass="section-title"/>
+
+            <HBox alignment="CENTER"
+                  spacing="18.0">
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label text="Desde"
+                           styleClass="field-label"/>
+
+                    <ComboBox fx:id="cmbOrigen"
+                              prefWidth="180.0"
+                              maxWidth="180.0"/>
+                </VBox>
+
+                <Label text="→"
+                       styleClass="connection-arrow"/>
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label text="Hacia"
+                           styleClass="field-label"/>
+
+                    <ComboBox fx:id="cmbDestino"
+                              prefWidth="180.0"
+                              maxWidth="180.0"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label text="Capacidad"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="txtCapacidad"
+                               promptText="Ej. 25"
+                               prefWidth="150.0"
+                               maxWidth="150.0"/>
+                </VBox>
+
+                <VBox alignment="BOTTOM_CENTER">
+                    <Button text="Agregar"
+                            fx:id="btnAgregar"
+                            onAction="#agregarArista"
+                            styleClass="primary-button"/>
+                </VBox>
+
+            </HBox>
+        </VBox>
+
+        <!-- Conexiones registradas -->
+        <VBox alignment="CENTER"
+              spacing="15.0"
+              styleClass="section-panel">
+
+            <Label text="Conexiones registradas"
+                   styleClass="section-title"/>
+
+            <HBox alignment="CENTER"
+                  spacing="20.0">
+
+                <ListView fx:id="listaAristas"
+                          prefWidth="650.0"
+                          maxWidth="750.0"
+                          prefHeight="230.0"
+                          VBox.vgrow="ALWAYS"/>
+
+                <Button text="Eliminar seleccionada"
+                        fx:id="btnEliminar"
+                        onAction="#eliminarArista"
+                        styleClass="danger-button"/>
+            </HBox>
+        </VBox>
+
+        <!-- Fuente y sumidero -->
+        <VBox alignment="CENTER"
+              spacing="18.0"
+              styleClass="section-panel">
+
+            <Label text="Puntos de inicio y destino"
+                   styleClass="section-title"/>
+
+            <HBox alignment="CENTER"
+                  spacing="35.0">
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label text="Nodo fuente"
+                           styleClass="field-label"/>
+
+                    <ComboBox fx:id="cmbFuente"
+                              prefWidth="200.0"
+                              maxWidth="200.0"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <Label text="Nodo sumidero"
+                           styleClass="field-label"/>
+
+                    <ComboBox fx:id="cmbSumidero"
+                              prefWidth="200.0"
+                              maxWidth="200.0"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Mensajes y navegación -->
+        <VBox alignment="CENTER" spacing="15.0">
+
+            <Label fx:id="lblMensaje"
+                   wrapText="true"
+                   styleClass="message-label"/>
+
+            <HBox alignment="CENTER" spacing="18.0">
+
+                <Button text="Volver"
+                        onAction="#volver"
+                        styleClass="secondary-button"/>
+
+                <Button text="Continuar"
+                        fx:id="btnContinuar"
+                        onAction="#continuar"
+                        styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+
     </VBox>
+
 </AnchorPane>

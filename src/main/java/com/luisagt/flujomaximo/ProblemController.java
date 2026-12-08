@@ -107,8 +107,15 @@ public class ProblemController implements Initializable {
             campo.setPromptText("Nombre del nodo");
             campo.setPrefWidth(200);
 
-            HBox fila = new HBox(15);
-            fila.setAlignment(Pos.CENTER_LEFT);
+            HBox fila = new HBox(18);
+            fila.setAlignment(Pos.CENTER);
+            fila.getStyleClass().add("node-row");
+
+            etiqueta.getStyleClass().add("field-label");
+
+            campo.setPrefWidth(260);
+            campo.setMaxWidth(260);
+
             fila.getChildren().addAll(etiqueta, campo);
 
             contenedorNodos.getChildren().add(fila);
@@ -163,6 +170,7 @@ public class ProblemController implements Initializable {
 
     @FXML
     private void volver() throws IOException {
+        NetworkData.clear();
         App.setRoot("primary");
     }
 }

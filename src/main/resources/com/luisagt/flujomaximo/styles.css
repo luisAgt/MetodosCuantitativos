@@ -274,3 +274,138 @@
     -fx-text-fill: #315E8A;
     -fx-font-weight: bold;
 }
+
+
+/* =========================================
+   PANTALLA DE CONFIGURACIÓN DE NODOS
+   ========================================= */
+
+.problem-root,
+.edges-root {
+    -fx-background-color: #F3F6FB;
+}
+
+.section-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-color: #E1E8F0;
+    -fx-border-radius: 14px;
+    -fx-padding: 24px 30px;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(35, 65, 100, 0.07),
+        12,
+        0,
+        0,
+        3
+    );
+}
+
+.screen-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17365D;
+}
+
+.section-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #24466D;
+}
+
+.description-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #64748B;
+}
+
+.field-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334B68;
+}
+
+.nodes-summary {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3973A8;
+    -fx-padding: 8px 15px;
+    -fx-background-color: #EDF4FC;
+    -fx-background-radius: 8px;
+}
+
+.message-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3973A8;
+    -fx-font-weight: bold;
+    -fx-padding: 5px;
+}
+
+.node-row {
+    -fx-background-color: #F6F9FD;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px 20px;
+    -fx-border-color: #E4EBF3;
+    -fx-border-radius: 9px;
+}
+
+/* =========================================
+   FORMULARIO DE CONEXIONES
+   ========================================= */
+
+.connection-arrow {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3982C8;
+}
+
+.combo-box,
+.text-field {
+    -fx-font-size: 14px;
+    -fx-pref-height: 40px;
+}
+
+.list-view {
+    -fx-font-size: 14px;
+}
+
+.list-cell {
+    -fx-padding: 12px 15px;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 11px 22px;
+}
+
+/* =========================================
+   BOTÓN DE ELIMINAR
+   ========================================= */
+
+.danger-button {
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B83232;
+}
+
+.danger-button:hover {
+    -fx-background-color: #F7D3D3;
+}
+
+.danger-button:pressed {
+    -fx-background-color: #EFBABA;
+}
+
+/* =========================================
+   SCROLL DE NODOS
+   ========================================= */
+
+.nodes-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: #E1E8F0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.nodes-scroll > .viewport {
+    -fx-background-color: white;
+}

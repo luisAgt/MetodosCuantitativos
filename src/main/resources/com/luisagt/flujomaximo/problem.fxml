@@ -1,60 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
-<!--<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.luisagt.flujomaximo.ProblemController">
-    
-</AnchorPane>-->
+<VBox alignment="CENTER"
+      spacing="22.0"
+      stylesheets="@styles.css"
+      styleClass="problem-root"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.luisagt.flujomaximo.ProblemController">
 
-<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="TOP_CENTER" stylesheets="@styles.css" styleClass="problem-root" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"  fx:controller="com.luisagt.flujomaximo.ProblemController">
-   <children>
-       <VBox alignment="CENTER" styleClass="section-panel">
-           <Label text="Flujo Maximo" 
-           style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
-           
-           <Label text="Configuracion de nodos"
-                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <padding>
+        <Insets top="30.0" right="35.0" bottom="30.0" left="35.0"/>
+    </padding>
 
-           <Label text="Define los nodos que conformaran tu red"
-                    style="-fx-font-size: 16px; -fx-padding: 12 28;"/>
-       </VBox>
-       
-       <VBox alignment="CENTER_LEFT" styleClass="section-panel" >
-           <HBox >
-               <Label text ="Numero de nodos: "></Label> 
-               <TextField  fx:id="txtCantidadNodos"></TextField>
-           </HBox>
-           <Button 
-               fx:id="btnGenerarNodos" 
-               onAction="#generarNodos" 
-               text="Generar" />
-       </VBox>   
-       
-       <VBox >
-           <Label fx:id="lblMensaje" />
-           <ScrollPane fitToWidth="true" >
-               <content>
-                   <VBox fx:id="contenedorNodos">
-                   
-                   </VBox>
-               </content>
-               
-           </ScrollPane>
-               
-       </VBox>
-       
-       <HBox >
-           <Button text="Volver" onAction="#volver"  />
-           <Button text="Continuar" onAction="#continuar" fx:id="btnContinuar" disable="true"  />
-       </HBox>
-       
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+    <!-- Encabezado -->
+    <VBox alignment="CENTER"
+          spacing="10.0"
+          maxWidth="850.0"
+          styleClass="section-panel">
+
+        <Label text="Flujo máximo"
+               styleClass="screen-title"/>
+
+        <Label text="Configuración de nodos"
+               styleClass="section-title"/>
+
+        <Label text="Define los nodos que conformarán tu red"
+               styleClass="description-label"/>
+    </VBox>
+
+    <!-- Cantidad de nodos -->
+    <VBox alignment="CENTER"
+          spacing="18.0"
+          maxWidth="850.0"
+          styleClass="section-panel">
+
+        <Label text="Cantidad de nodos"
+               styleClass="section-title"/>
+
+        <HBox alignment="CENTER" spacing="15.0">
+            <Label text="Número de nodos:"
+                   styleClass="field-label"/>
+
+            <TextField fx:id="txtCantidadNodos"
+                       promptText="Ej. 5"
+                       maxWidth="180.0"
+                       prefWidth="180.0"/>
+        </HBox>
+
+        <Button fx:id="btnGenerarNodos"
+                text="Generar nodos"
+                onAction="#generarNodos"
+                styleClass="primary-button"/>
+    </VBox>
+
+    <!-- Lista de nodos generados -->
+    <VBox alignment="CENTER"
+          spacing="12.0"
+          maxWidth="850.0"
+          styleClass="section-panel">
+
+        <Label text="Personalización de nodos"
+               styleClass="section-title"/>
+
+        <Label fx:id="lblMensaje"
+               wrapText="true"
+               styleClass="message-label"/>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    prefViewportHeight="300.0"
+                    maxWidth="650.0"
+                    styleClass="nodes-scroll">
+
+            <content>
+                <VBox fx:id="contenedorNodos"
+                      alignment="CENTER"
+                      spacing="12.0"
+                      fillWidth="true">
+                    <padding>
+                        <Insets top="12.0" right="15.0"
+                                bottom="12.0" left="15.0"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Navegación -->
+    <HBox alignment="CENTER" spacing="18.0">
+        <Button text="Volver"
+                onAction="#volver"
+                styleClass="secondary-button"/>
+
+        <Button text="Continuar"
+                onAction="#continuar"
+                fx:id="btnContinuar"
+                disable="true"
+                styleClass="primary-button"/>
+    </HBox>
+
 </VBox>

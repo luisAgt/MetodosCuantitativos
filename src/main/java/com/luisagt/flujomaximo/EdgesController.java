@@ -274,6 +274,7 @@ public class EdgesController implements Initializable {
 
     @FXML
     private void volver() throws IOException {
+        NetworkData.setNodes(NetworkData.getNodes());
         App.setRoot("problem");
     }
     
