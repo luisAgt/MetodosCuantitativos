@@ -11,9 +11,9 @@
     
 </AnchorPane>-->
 
-<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"  fx:controller="com.luisagt.flujomaximo.ProblemController">
+<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="TOP_CENTER" stylesheets="@styles.css" styleClass="problem-root" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171"  fx:controller="com.luisagt.flujomaximo.ProblemController">
    <children>
-       <VBox alignment="CENTER"  style="-fx-background-color:#CBE2FE">
+       <VBox alignment="CENTER" styleClass="section-panel">
            <Label text="Flujo Maximo" 
            style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
            
@@ -24,7 +24,7 @@
                     style="-fx-font-size: 16px; -fx-padding: 12 28;"/>
        </VBox>
        
-       <VBox alignment="CENTER_LEFT" style="-fx-background-color:#CBE2FE" >
+       <VBox alignment="CENTER_LEFT" styleClass="section-panel" >
            <HBox >
                <Label text ="Numero de nodos: "></Label> 
                <TextField  fx:id="txtCantidadNodos"></TextField>

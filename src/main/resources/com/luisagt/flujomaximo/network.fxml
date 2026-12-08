@@ -10,6 +10,8 @@
 </AnchorPane>-->
 
 <BorderPane
+    stylesheets="@styles.css"
+    styleClass="network-root"
     prefHeight="850.0"
     prefWidth="1100.0"
     xmlns="http://javafx.com/javafx/21"
@@ -45,18 +47,25 @@
             <Label text="Representación de la red"
                    style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
 
+            
             <ScrollPane fitToWidth="true"
-                        fitToHeight="true"
+                        fitToHeight="false"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        pannable="true"
                         prefViewportHeight="350.0"
+                        styleClass="network-scroll"
                         VBox.vgrow="ALWAYS">
 
                 <content>
                     <Pane fx:id="networkPane"
                           prefWidth="1000.0"
-                          prefHeight="400.0"/>
+                          prefHeight="520.0"
+                          minHeight="520.0"/>
                 </content>
 
             </ScrollPane>
+
 
             <!-- Información de la iteración -->
             <HBox alignment="CENTER_LEFT" spacing="15.0">

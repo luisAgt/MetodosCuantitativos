@@ -70,6 +70,20 @@ public class NetworkController implements Initializable {
         );
 
         configurarTabla();
+        
+        networkPane.widthProperty().addListener(
+        (observable, anterior, nuevo) -> {
+
+            if (nuevo.doubleValue() > 0) {
+
+                if (calculado && !pasos.isEmpty()) {
+                    dibujarRed(pasos.get(pasoActual));
+                } else {
+                    dibujarRed();
+                }
+            }
+        }
+);
 
         dibujarRed();
 
@@ -330,8 +344,17 @@ public class NetworkController implements Initializable {
             return;
         }
 
-        double width = networkPane.getPrefWidth();
-        double height = networkPane.getPrefHeight();
+        double width = networkPane.getWidth();
+        double height = networkPane.getHeight();
+
+        // Valores de respaldo mientras JavaFX calcula el tamaño real.
+        if (width <= 0) {
+            width = networkPane.getPrefWidth();
+        }
+
+        if (height <= 0) {
+            height = networkPane.getPrefHeight();
+        }
 
         double centerX = width / 2;
         double centerY = height / 2;
@@ -513,8 +536,17 @@ public class NetworkController implements Initializable {
 
         if (nodes.isEmpty()) return;
 
-        double width = networkPane.getPrefWidth();
-        double height = networkPane.getPrefHeight();
+        double width = networkPane.getWidth();
+        double height = networkPane.getHeight();
+
+        // Valores de respaldo mientras JavaFX calcula el tamaño real.
+        if (width <= 0) {
+            width = networkPane.getPrefWidth();
+        }
+
+        if (height <= 0) {
+            height = networkPane.getPrefHeight();
+        }
 
         double centerX = width / 2;
         double centerY = height / 2;

@@ -8,8 +8,13 @@
 <?import javafx.geometry.Insets?>
 
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" id="AnchorPane" prefHeight="900.0" prefWidth="650.0" fx:controller="com.luisagt.flujomaximo.EdgesController">
-    <VBox spacing="12" >
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" stylesheets="@styles.css" styleClass="edges-root" id="AnchorPane" prefHeight="900.0" prefWidth="650.0" fx:controller="com.luisagt.flujomaximo.EdgesController">
+    <VBox spacing="12"
+      styleClass="content-panel"
+      AnchorPane.topAnchor="0.0"
+      AnchorPane.bottomAnchor="0.0"
+      AnchorPane.leftAnchor="0.0"
+      AnchorPane.rightAnchor="0.0" >
         <children>
             <VBox >
                 <Label text="Configuracion de conexiones"  />
@@ -29,7 +34,7 @@
             
             <HBox >
                 <Label text="Conexiones registradas"  />
-                <ListView prefHeight="220" fx:id="listaAristas"   />
+                <ListView prefHeight="220" fx:id="listaAristas" HBox.hgrow="ALWAYS" />
                 <Button text="Eliminar" fx:id="btnEliminar" onAction="#eliminarArista"  />
             </HBox>
             
