@@ -55,7 +55,7 @@
          </padding>
          <children>
             <Button onAction="#volver" text="Volver" />
-            <Button fx:id="btnCalcular" onAction="#calcularFlujo" text="Calcular flujo" />
+            <Button fx:id="btnCalcular" text="Resolver" onAction="#calcularFlujo" text="Calcular flujo" />
          </children>
       </HBox>
    </bottom>

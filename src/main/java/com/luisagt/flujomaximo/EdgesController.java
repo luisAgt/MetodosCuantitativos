@@ -4,9 +4,6 @@
  */
 package com.luisagt.flujomaximo;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
 
 import java.io.IOException;
 import java.net.URL;
@@ -232,7 +229,7 @@ public class EdgesController implements Initializable {
     }
 
     @FXML
-    private void continuar() {
+    private void continuar() throws IOException  {
 
         if (aristas.isEmpty()) {
             lblMensaje.setText(
@@ -246,30 +243,33 @@ public class EdgesController implements Initializable {
 
         if (fuente == null || sumidero == null) {
             lblMensaje.setText(
-                    "Selecciona el nodo fuente y el sumidero."
+                    "Selecciona el nodo fuente y el destino."
             );
             return;
         }
 
         if (fuente.equalsIgnoreCase(sumidero)) {
             lblMensaje.setText(
-                    "La fuente y el sumidero deben ser diferentes."
+                    "La fuente y el destino deben ser diferentes."
             );
             return;
         }
 
+        
         NetworkData.setTerminals(fuente, sumidero);
-
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("Red configurada");
-        alerta.setHeaderText("Configuración completada");
-        alerta.setContentText(
-                "Nodos: " + NetworkData.getNodes().size()
-                + "\nConexiones: " + aristas.size()
-                + "\nFuente: " + fuente
-                + "\nSumidero: " + sumidero
-        );
-        alerta.showAndWait();
+        App.setRoot("network");
+//        NetworkData.setTerminals(fuente, sumidero);
+//
+//        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+//        alerta.setTitle("Red configurada");
+//        alerta.setHeaderText("Configuración completada");
+//        alerta.setContentText(
+//                "Nodos: " + NetworkData.getNodes().size()
+//                + "\nConexiones: " + aristas.size()
+//                + "\nFuente: " + fuente
+//                + "\nDestino: " + sumidero
+//        );
+//        alerta.showAndWait();
     }
 
     @FXML
