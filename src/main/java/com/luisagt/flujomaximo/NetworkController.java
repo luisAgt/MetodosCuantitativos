@@ -170,9 +170,57 @@ public class NetworkController implements Initializable {
     }
 
     @FXML
-    private void resolver() {
-        lblResumen.setText(
-                "La red está lista. El siguiente paso será ejecutar Edmonds-Karp."
-        );
+    private void resolver() {        
+        try {
+            System.out.println("\n===== DATOS DE LA RED =====");
+
+            System.out.println("Fuente: " + NetworkData.getSource());
+            System.out.println("Destino: " + NetworkData.getSink());
+
+            for (Edge edge : NetworkData.getEdges()) {
+                System.out.println(
+                    edge.getOrigen() + " -> "
+                    + edge.getDestino() + " | "
+                    + edge.getCapacidad()
+                );
+            }
+
+            System.out.println("===========================\n");
+            MaxFlowSolver solver = new MaxFlowSolver(
+                    NetworkData.getNodes(),
+                    NetworkData.getEdges()
+            );
+
+            List<MaxFlowStep> pasos = solver.solve(
+                    NetworkData.getSource(),
+                    NetworkData.getSink()
+            );
+
+            for (MaxFlowStep paso : pasos) {
+
+                if (paso.getIteracion() == 0) {
+                    continue;
+                }
+
+                System.out.println(
+                        "Iteración: " + paso.getIteracion()
+                        + " | Ruta: " + paso.getRutaTexto()
+                        + " | PF: " + paso.getFlujoPosible()
+                        + " | Flujo máximo: " + paso.getFlujoMaximo()
+                );
+            }
+
+            MaxFlowStep resultado = pasos.get(pasos.size() - 1);
+
+            lblResumen.setText(
+                    "Flujo máximo encontrado: "
+                    + resultado.getFlujoMaximo() + 
+                    "\nLa red está lista. El siguiente paso será ejecutar el algitmo."
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            lblResumen.setText(e.getMessage());
+        }
     }
 }
